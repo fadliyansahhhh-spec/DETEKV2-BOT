@@ -1,6 +1,5 @@
 # bot.py
 # Bot Telegram Simulasi "NELPI DETECTOR V2"
-# Fitur: Admin Panel "Cek Antrean ACC VIP", Fitur ACC via Panel Admin.
 
 import os
 import re
@@ -21,7 +20,7 @@ CHANNEL_LINK = os.getenv("CHANNEL_LINK")
 
 user_db = {}
 bot_data = {"qris_photo_id": None}
-pending_vip = {} # Menyimpan data user yang nunggu ACC {uid: {"paket": "...", "bukti_msg_id": 123}}
+pending_vip = {} 
 
 logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s', level=logging.INFO)
 
@@ -169,7 +168,6 @@ async def handle_menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
         context.user_data['waiting_for_number'] = True
         
     elif text == "⭐ Upgrade VIP":
-        # --- PERUBAHAN TEKS UPGRADE VIP DI SINI ---
         teks_upgrade = (
             "╭───────────────────╮\n"
             "   <b>LAYANAN PREMIUM VIP</b>\n"
@@ -399,4 +397,4 @@ if __name__ == '__main__':
     app.add_handler(MessageHandler(filters.PHOTO, handle_photo))
     
     print("Bot NELPI DETECTOR V2 berjalan...")
-    app.run_polling()
+    app.run_polling(drop_pending_updates=True)
